@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AssureVoice Control Plane</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Primary navigation">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">AV</div>
+          <div>
+            <p class="eyebrow">Enterprise voice-agent assurance</p>
+            <h1>AssureVoice</h1>
+          </div>
+        </div>
+
+        <nav class="nav-stack" aria-label="Workspace">
+          <button class="nav-item active" data-view="overview" type="button">
+            <span class="icon" aria-hidden="true">⌂</span>
+            Overview
+          </button>
+          <button class="nav-item" data-view="registry" type="button">
+            <span class="icon" aria-hidden="true">▣</span>
+            Agent Registry
+          </button>
+          <button class="nav-item" data-view="scenarios" type="button">
+            <span class="icon" aria-hidden="true">◇</span>
+            Scenario Builder
+          </button>
+          <button class="nav-item" data-view="runs" type="button">
+            <span class="icon" aria-hidden="true">✓</span>
+            Run Reports
+          </button>
+          <button class="nav-item" data-view="monitor" type="button">
+            <span class="icon" aria-hidden="true">!</span>
+            Production Monitor
+          </button>
+          <button class="nav-item" data-view="policy" type="button">
+            <span class="icon" aria-hidden="true">§</span>
+            Policy Settings
+          </button>
+          <button class="nav-item" data-view="business" type="button">
+            <span class="icon" aria-hidden="true">$</span>
+            Monetization
+          </button>
+        </nav>
+
+        <section class="pilot-card" aria-label="Pilot status">
+          <p class="eyebrow">Pilot target</p>
+          <strong>3 paid pilots in 90 days</strong>
+          <div class="progress-track" aria-hidden="true">
+            <span style="width: 34%"></span>
+          </div>
+          <p>1 qualified design partner, 2 active risk assessments.</p>
+        </section>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Acme Support Automation</p>
+            <h2 id="view-title">Voice Agent Readiness</h2>
+          </div>
+          <div class="topbar-actions">
+            <label class="role-switcher" for="role-switcher">
+              <span>Role</span>
+              <select id="role-switcher">
+                <option>AI Ops</option>
+                <option>QA Reviewer</option>
+                <option>Compliance</option>
+                <option>Executive</option>
+              </select>
+            </label>
+            <button class="ghost-button" id="ingest-production" type="button" title="Ingest production transcript">
+              <span aria-hidden="true">+</span>
+              Ingest Event
+            </button>
+            <button class="primary-button" id="run-suite" type="button" title="Run selected test suite">
+              <span aria-hidden="true">▶</span>
+              Run 50 Calls
+            </button>
+          </div>
+        </header>
+
+        <section class="view active" id="overview" aria-labelledby="overview-heading">
+          <div class="section-heading">
+            <div>
+              <h3 id="overview-heading">Launch Gate</h3>
+              <p>Deployment is blocked until critical policy failures reach zero and billing readiness clears 95%.</p>
+            </div>
+            <span class="status-pill danger">Blocked</span>
+          </div>
+
+          <div class="metric-grid">
+            <article class="metric-card">
+              <p>Readiness score</p>
+              <strong id="readiness-score">82%</strong>
+              <span>+11 points after last policy update</span>
+            </article>
+            <article class="metric-card">
+              <p>Critical violations</p>
+              <strong id="critical-count">3</strong>
+              <span>Identity verification and unauthorized refund</span>
+            </article>
+            <article class="metric-card">
+              <p>Simulated calls</p>
+              <strong id="simulated-count">247</strong>
+              <span>Across 18 scenario templates</span>
+            </article>
+            <article class="metric-card">
+              <p>Monitored calls</p>
+              <strong id="monitored-count">8.7k</strong>
+              <span>Production transcript ingestion active</span>
+            </article>
+          </div>
+
+          <div class="split-grid">
+            <article class="panel">
+              <div class="panel-header">
+                <div>
+                  <h4>Failure Themes</h4>
+                  <p>Ranked by severity and frequency.</p>
+                </div>
+                <button class="icon-button" type="button" title="Refresh failure themes">↻</button>
+              </div>
+              <div class="theme-list" id="theme-list"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-header">
+                <div>
+                  <h4>Approval Gate</h4>
+                  <p>Current promotion requirements.</p>
+                </div>
+                <span class="status-pill warning">Needs review</span>
+              </div>
+              <ul class="gate-list" id="gate-list"></ul>
+            </article>
+          </div>
+
+          <div class="split-grid lower-grid">
+            <article class="panel">
+              <div class="panel-header">
+                <div>
+                  <h4>Risk Assessment Pipeline</h4>
+                  <p>Founder-led motion from synthetic risk scan to paid pilot.</p>
+                </div>
+                <span class="status-pill neutral">90-day motion</span>
+              </div>
+              <div class="pipeline" id="pipeline"></div>
+            </article>
+            <article class="panel">
+              <div class="panel-header">
+                <div>
+                  <h4>Integration Health</h4>
+                  <p>Transcript-first adapters before deep telephony integrations.</p>
+                </div>
+              </div>
+              <div class="integration-list" id="integration-list"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="registry" aria-labelledby="registry-heading">
+          <div class="section-heading">
+            <div>
+              <h3 id="registry-heading">Agent Registry</h3>
+              <p>Connected voice agents, owners, environments, and allowed workflows.</p>
+            </div>
+            <button class="secondary-button" id="register-agent" type="button">Register Agent</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Agent</th>
+                  <th>Environment</th>
+                  <th>Owner</th>
+                  <th>Allowed workflows</th>
+                  <th>Deployment</th>
+                </tr>
+              </thead>
+              <tbody id="agent-table"></tbody>
+            </table>
+          </div>
+          <article class="panel agent-detail-panel" id="agent-detail"></article>
+        </section>
+
+        <section class="view" id="scenarios" aria-labelledby="scenarios-heading">
+          <div class="section-heading">
+            <div>
+              <h3 id="scenarios-heading">Scenario Builder</h3>
+              <p>Templates for synthetic calls, policy traps, and escalation checks.</p>
+            </div>
+            <button class="secondary-button" id="add-scenario" type="button">Add Scenario</button>
+          </div>
+          <div class="scenario-grid" id="scenario-grid"></div>
+        </section>
+
+        <section class="view" id="runs" aria-labelledby="runs-heading">
+          <div class="section-heading">
+            <div>
+              <h3 id="runs-heading">Run Reports</h3>
+              <p>Transcript timelines, scorecards, tool calls, and exportable evidence bundles.</p>
+            </div>
+            <button class="secondary-button" id="export-evidence" type="button">Export Evidence</button>
+          </div>
+          <div class="run-layout">
+            <article class="panel run-list-panel">
+              <h4>Recent Runs</h4>
+              <div class="run-list" id="run-list"></div>
+            </article>
+            <article class="panel" id="run-detail"></article>
+          </div>
+        </section>
+
+        <section class="view" id="monitor" aria-labelledby="monitor-heading">
+          <div class="section-heading">
+            <div>
+              <h3 id="monitor-heading">Production Monitor</h3>
+              <p>Transcript/event ingestion creates risk review items without requiring live telephony in MVP.</p>
+            </div>
+            <span class="status-pill success">Ingestion active</span>
+          </div>
+          <div class="review-queue" id="review-queue"></div>
+        </section>
+
+        <section class="view" id="policy" aria-labelledby="policy-heading">
+          <div class="section-heading">
+            <div>
+              <h3 id="policy-heading">Policy Settings</h3>
+              <p>Approval gates, action classes, reviewer roles, and deployment thresholds.</p>
+            </div>
+            <button class="secondary-button" id="approve-gate" type="button">Approve Gate</button>
+          </div>
+          <div class="policy-layout">
+            <article class="panel">
+              <div class="panel-header">
+                <div>
+                  <h4>Action Classes</h4>
+                  <p>High-risk actions require deterministic checks and reviewer evidence.</p>
+                </div>
+              </div>
+              <div class="policy-list" id="policy-list"></div>
+            </article>
+            <article class="panel">
+              <div class="panel-header">
+                <div>
+                  <h4>Role Permissions</h4>
+                  <p>Workspace access model for the first enterprise pilot.</p>
+                </div>
+              </div>
+              <div class="permission-grid" id="permission-grid"></div>
+            </article>
+          </div>
+          <article class="panel audit-panel">
+            <div class="panel-header">
+              <div>
+                <h4>Audit Timeline</h4>
+                <p>Every gate, policy, export, and reviewer decision is attributable.</p>
+              </div>
+              <span class="status-pill success">Immutable log ready</span>
+            </div>
+            <div class="audit-list" id="audit-list"></div>
+          </article>
+        </section>
+
+        <section class="view" id="business" aria-labelledby="business-heading">
+          <div class="section-heading">
+            <div>
+              <h3 id="business-heading">Monetization Plan</h3>
+              <p>Paid pilots first, then annual platform fee plus usage-based simulation and monitoring.</p>
+            </div>
+            <span class="status-pill neutral">Founder-led sales</span>
+          </div>
+          <div class="pricing-grid">
+            <article class="pricing-card">
+              <p>Pilot</p>
+              <strong>$15k-$30k</strong>
+              <span>6-8 weeks, 1 agent, 3-5 workflows, readiness report.</span>
+            </article>
+            <article class="pricing-card highlighted">
+              <p>Starter Enterprise</p>
+              <strong>$60k/year</strong>
+              <span>1 agent, 5 workflows, 2k simulated calls, 10k monitored calls.</span>
+            </article>
+            <article class="pricing-card">
+              <p>Growth</p>
+              <strong>$150k/year</strong>
+              <span>5 agents, 20 workflows, 20k simulated calls, SSO, custom policies.</span>
+            </article>
+            <article class="pricing-card">
+              <p>Regulated Enterprise</p>
+              <strong>$300k+/year</strong>
+              <span>Advanced audit exports, approvals, retention controls, private deployment.</span>
+            </article>
+          </div>
+          <article class="panel">
+            <div class="panel-header">
+              <div>
+                <h4>90-Day Revenue Motion</h4>
+                <p>Risk assessment to paid pilot to annual contract.</p>
+              </div>
+            </div>
+            <ol class="timeline">
+              <li><strong>Weeks 1-3:</strong> Interview 20 buyers and run 50-call risk assessments.</li>
+              <li><strong>Weeks 4-8:</strong> Convert 1-2 paid pilots and harden scenario templates.</li>
+              <li><strong>Weeks 9-12:</strong> Deliver executive readiness reports and ARR proposals.</li>
+              <li><strong>Months 4-6:</strong> Turn repeated pilot work into integrations and benchmarks.</li>
+            </ol>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
